@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="758" viewBox="0 0 720 758">
+<defs>
+<linearGradient id="case" x2=".8" y2="1"><stop stop-color="#faf7ef"/><stop offset=".55" stop-color="#e6e0d3"/><stop offset="1" stop-color="#c8c1b2"/></linearGradient>
+<linearGradient id="bezel" x2=".7" y2="1"><stop stop-color="#969084"/><stop offset=".45" stop-color="#c8c2b6"/><stop offset="1" stop-color="#f9f5e9"/></linearGradient>
+<radialGradient id="glass" cx=".35" cy=".2" r=".85"><stop stop-color="#454e4d"/><stop offset=".55" stop-color="#252d2c"/><stop offset="1" stop-color="#101716"/></radialGradient>
+<linearGradient id="shine" x2=".3" y2="1"><stop stop-color="#fff" stop-opacity=".16"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="base" x2="0" y2="1"><stop stop-color="#a9a295"/><stop offset=".55" stop-color="#d8d1c4"/><stop offset="1" stop-color="#f4efe5"/></linearGradient>
+<linearGradient id="slot" x2="0" y2="1"><stop stop-color="#151515"/><stop offset=".5" stop-color="#343331"/><stop offset="1" stop-color="#79746a"/></linearGradient>
+<path id="screen" d="M124 112 Q365 92 608 112 Q619 113 622 127 Q648 315 622 503 Q620 517 607 519 Q365 540 124 519 Q111 518 108 503 Q84 315 108 127 Q110 114 124 112Z"/>
+<clipPath id="clip"><use xlink:href="#screen"/></clipPath>
+</defs>
+<g id="stand"><rect x="76" y="692" width="580" height="52" rx="3" fill="url(#base)"/><path d="M78 729H654V742H78Z" fill="#f5f1e8"/></g>
+<g id="housing"><rect x="35" y="26" width="662" height="687" rx="19" fill="url(#case)" stroke="#b6afa2" stroke-width="2"/><rect x="39" y="30" width="654" height="679" rx="16" fill="none" stroke="#fffdf5" stroke-opacity=".7" stroke-width="2"/><path d="M51 705H680" stroke="#aaa294" stroke-opacity=".45"/></g>
+<g id="monitor"><rect x="92" y="87" width="548" height="456" rx="12" fill="url(#bezel)"/><path d="M96 91H632L610 113H120Z" fill="#918c82" opacity=".55"/><path d="M96 538H635L610 517H120Z" fill="#fffdf5" opacity=".65"/><use xlink:href="#screen" fill="url(#glass)" stroke="#77796e" stroke-width="2"/><path d="M118 135Q360 112 610 135" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/></g>
+<g id="controls" transform="translate(0 25)"><circle cx="104" cy="593" r="10" fill="#b7b3a6" stroke="#f8f5eb" stroke-width="2"/><circle cx="137" cy="593" r="10" fill="#b7b3a6" stroke="#f8f5eb" stroke-width="2"/><circle cx="170" cy="593" r="10" fill="#b7b3a6" stroke="#f8f5eb" stroke-width="2"/><circle cx="104" cy="592" r="3" fill="#879b75"/></g>
+<g id="floppy" transform="translate(0 25)"><rect x="391" y="586" width="249" height="13" rx="6" fill="#f9f6ed"/><rect x="394" y="589" width="244" height="8" rx="4" fill="url(#slot)"/><rect x="562" y="577" width="78" height="30" rx="2" fill="#b0aa9e"/><path d="M563 583H639V602H563Z" fill="url(#slot)"/><path d="M564 579H638" stroke="#f7f3e9" stroke-width="2"/></g>
+</svg>

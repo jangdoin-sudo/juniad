@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JUNIAD App Studio 프로젝트를 레트로 컴퓨터 인터페이스로 탐색하는 디스켓 라이브러리" />
+  <title>JUNIAD App Studio — Retro Diskette Workstation</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://v8.js-dos.com/latest/js-dos.css" />
+  <script src="https://v8.js-dos.com/latest/js-dos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "Pretendard", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="minimal-header">
+      <strong class="minimal-header-brand">JUNIAD APP STUDIO</strong>
+      <span class="minimal-header-line"></span>
+      <nav class="header-links" aria-label="Social and contact links">
+        <a class="is-disabled" href="#" aria-disabled="true" title="X 링크 준비 중">X</a>
+        <a class="is-disabled" href="#" aria-disabled="true" title="YouTube 링크 준비 중">YOUTUBE</a>
+        <a class="contact-link" href="mailto:jangdoin@gmail.com">CONTACT US</a>
+      </nav>
+    </header>
+    <main class="workstation-layout">
+      <section class="computer-station" aria-label="Retro computer workstation">
+        <div class="retro-machine">
+          <img src="./assets/retro_mac_2_transparent.svg" alt="" class="retro-machine-art" />
+          <div class="crt-screen" id="crtScreen" aria-live="polite"></div>
+          <div class="floppy-drive" id="diskDrive">
+            <span id="driveDiskName">INSERT DISK</span>
+            <span class="drive-led active" id="driveLed"></span>
+          </div>
+          <div class="disk-insertion-layer" id="diskInsertionLayer" aria-hidden="true"></div>
+        </div>
+
+        <form class="terminal-command" id="terminalForm">
+          <label for="terminalInput">A:\&gt;</label>
+          <input id="terminalInput" name="command" autocomplete="off" spellcheck="false" placeholder="RUN 또는 HELP 입력" />
+          <button type="submit">ENTER</button>
+        </form>
+        <section class="ipod-player" aria-label="Background music player" data-ipod-player tabindex="0">
+          <img src="./assets/ipod_classic.svg" alt="" class="ipod-art" />
+          <div class="ipod-display" id="bgmDisplay">
+            <div class="ipod-statusbar">
+              <span>iJUNIAD</span>
+              <span id="bgmState">STOP</span>
+            </div>
+            <div class="ipod-track-art">
+              <span class="equalizer"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <strong id="bgmTrackName">READY</strong>
+            <small>JUNIAD AMBIENT RADIO</small>
+            <div class="ipod-progress"><span id="bgmProgress"></span></div>
+            <div class="ipod-time"><span id="bgmElapsed">0:00</span><span>∞</span></div>
+            <div class="ipod-playlist" id="bgmPlaylist" aria-label="BGM track list"></div>
+            <div class="ipod-volume" id="bgmVolume">
+              <div class="ipod-list-heading">VOLUME</div>
+              <div class="volume-value" id="bgmVolumeValue">42%</div>
+              <div class="volume-meter"><span id="bgmVolumeBar"></span></div>
+              <small>◀ WHEEL ▶</small>
+            </div>
+          </div>
+          <button type="button" class="ipod-hit ipod-menu" data-bgm-action="menu" aria-label="BGM menu">MENU</button>
+          <button type="button" class="ipod-hit ipod-previous" data-bgm-action="previous" aria-label="Previous background music"></button>
+          <button type="button" class="ipod-hit ipod-next" data-bgm-action="next" aria-label="Next background music"></button>
+          <button type="button" class="ipod-hit ipod-toggle" data-bgm-action="toggle" aria-label="Play background music"></button>
+          <button type="button" class="ipod-hit ipod-select" data-bgm-action="select" aria-label="Select current track"></button>
+          <div class="music-credits">
+            <span>Music: Eric Skiff — Resistor Anthems</span>
+            <span>Resistor Anthems playlist</span>
+            <span>
+              <a href="https://ericskiff.com/music/" target="_blank" rel="noopener noreferrer">Source</a>
+              ·
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+            </span>
+          </div>
+        </section>
+      </section>
+
+      <aside class="disk-library" aria-label="Project diskette library">
+        <div class="library-tabs" role="tablist" aria-label="Library type">
+          <button type="button" class="library-tab is-active" data-library-tab="disk" role="tab" aria-selected="true">DISK LIBRARY</button>
+          <button type="button" class="library-tab" data-library-tab="video" role="tab" aria-selected="false">VIDEO LIBRARY</button>
+          <button type="button" class="library-tab" data-library-tab="user" role="tab" aria-selected="false">USER DISK</button>
+        </div>
+        <div class="library-sort">
+          <label for="tagSort">SORT</label>
+          <select id="tagSort" aria-label="Filter library by tag">
+            <option value="all">ALL ITEMS</option>
+          </select>
+          <small><span data-filter-count>00</span> ITEMS</small>
+        </div>
+        <p>드라이브로 끌어다 놓거나 디스켓을 클릭하세요.</p>
+        <div class="disk-rack" id="diskGrid"></div>
+        <a
+          data-profile-link
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="profile-link library-profile-link"
+        >
+          <span data-profile-label></span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </aside>
+    </main>
+  </div>
+
+  <footer>
+    © 2026 JUNIAD APP STUDIO · ALL DISKS WRITE-PROTECTED &amp; HOSTED ON GITHUB PAGES
+  </footer>
+
+  <script src="./assets/js/site-config.js"></script>
+  <script src="./assets/js/project-artworks.js"></script>
+  <script src="./assets/js/project-data.js"></script>
+  <script src="./assets/js/video-data.js"></script>
+  <script src="./assets/js/disk-widget.js?v=video1"></script>
+  <script src="./assets/js/dino-game.js?v=dino-upgrades"></script>
+  <script src="./assets/js/user-disk.js?v=dos-render10"></script>
+  <script src="./assets/js/app.js?v=dino-exe"></script>
+  <script src="./assets/js/bgm-player.js"></script>
+</body>
+</html>

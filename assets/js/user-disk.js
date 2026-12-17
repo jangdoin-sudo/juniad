@@ -104,8 +104,31 @@ window.JUNIAD.userDisk = window.JUNIAD.userDisk || {};
   let host = null;
   let savedDisks = [];
   let debugTimer = null;
+  let dosResizeObserver = null;
+  let stopCanvasScaleLock = null;
   let dosStartedAt = 0;
   let dosEvents = [];
+
+  function lockCanvasScale(viewport) {
+    const fit = () => {
+      const canvas = viewport.querySelector("canvas");
+      if (!canvas || !canvas.width || !canvas.height) return;
+      const available = viewport.getBoundingClientRect();
+      const safeScale = 0.94;
+      const scale = Math.min(
+        1,
+        available.width * safeScale / canvas.width,
+        available.height * safeScale / canvas.height
+      );
+      canvas.style.width = `${canvas.width * scale}px`;
+      canvas.style.height = `${canvas.height * scale}px`;
+    };
+    const observer = new MutationObserver(fit);
+    observer.observe(viewport, { childList: true, subtree: true, attributes: true, attributeFilter: ["width", "height"] });
+    const stop = () => observer.disconnect();
+    window.setTimeout(fit, 0);
+    return stop;
+  }
 
   function escapeHtml(value) {
     return String(value)
@@ -850,15 +873,19 @@ window.JUNIAD.userDisk = window.JUNIAD.userDisk || {};
           <div class="user-dos-viewport ${currentBundle.config.pixelated ? "dos-render-pixelated" : "dos-render-smooth"}" data-dos-viewport></div>
           <div class="dos-debug-panel" data-dos-debug hidden></div>
           <div class="user-dos-toolbar">
-            <button type="button" data-dos-fullscreen>[ FULLSCREEN ]</button>
+            <button type="button" data-dos-pause aria-pressed="false">[ PAUSE ]</button>
             <button type="button" data-dos-exit>EXIT</button>
           </div>
         </div>
       `;
       const viewport = crtScreen.querySelector("[data-dos-viewport]");
-      crtScreen.querySelector("[data-dos-fullscreen]").addEventListener("click", () => {
-        dosInstance?.setFullScreen(true);
-        window.setTimeout(() => window.dispatchEvent(new Event("resize")), 150);
+      const pauseButton = crtScreen.querySelector("[data-dos-pause]");
+      let dosPaused = false;
+      pauseButton.addEventListener("click", () => {
+        dosPaused = !dosPaused;
+        dosInstance?.setPaused(dosPaused);
+        pauseButton.textContent = dosPaused ? "[ RESUME ]" : "[ PAUSE ]";
+        pauseButton.setAttribute("aria-pressed", String(dosPaused));
       });
       crtScreen.querySelector("[data-dos-exit]").addEventListener("click", async () => {
         await stopCurrentDos();
@@ -873,12 +900,12 @@ window.JUNIAD.userDisk = window.JUNIAD.userDisk || {};
         autoStart: true,
         kiosk: true,
         theme: "night",
-        backend: "dosbox",
+        backend: "dosboxX",
         renderAspect: config.aspectCorrection ? "4/3" : "AsIs",
         imageRendering: config.pixelated ? "pixelated" : "smooth",
         scaleControls: 0.15,
         thinSidebar: true,
-        offscreenCanvas: false,
+        offscreenCanvas: true,
         workerThread: true,
         volume: config.volume,
         softFullscreen: false,
@@ -890,7 +917,13 @@ window.JUNIAD.userDisk = window.JUNIAD.userDisk || {};
         }
       });
       dosInstance.setNoCloud(true);
-      window.setTimeout(() => window.dispatchEvent(new Event("resize")), 100);
+      dosResizeObserver = new ResizeObserver(() => {
+        window.dispatchEvent(new Event("resize"));
+      });
+      dosResizeObserver.observe(viewport);
+      stopCanvasScaleLock?.();
+      stopCanvasScaleLock = lockCanvasScale(viewport);
+      window.setTimeout(() => window.dispatchEvent(new Event("resize")), 150);
       window.dispatchEvent(new CustomEvent("juniad:dos-start"));
       startDebugPanel();
     } catch (error) {
@@ -902,9 +935,14 @@ window.JUNIAD.userDisk = window.JUNIAD.userDisk || {};
 
   async function stopCurrentDos() {
     if (!dosInstance && !document.body.classList.contains("dos-performance-mode")) return;
-    if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
     await dosInstance?.stop();
     dosInstance = null;
+    crtScreen?.querySelector(".user-dos-screen")?.remove();
+    if (crtScreen?.classList.contains("is-dos-mode")) crtScreen.innerHTML = "";
+    dosResizeObserver?.disconnect();
+    dosResizeObserver = null;
+    stopCanvasScaleLock?.();
+    stopCanvasScaleLock = null;
     window.clearInterval(debugTimer);
     debugTimer = null;
     crtScreen?.classList.remove("is-dos-mode", "dos-crt-effects-off");
@@ -932,7 +970,7 @@ window.JUNIAD.userDisk = window.JUNIAD.userDisk || {};
       const rect = canvas?.getBoundingClientRect();
       panel.innerHTML = [
         `JS-DOS: ${escapeHtml(version)}`,
-        `BACKEND: dosbox / WORKER: ON`,
+        `BACKEND: dosboxX / WORKER: ON`,
         `CYCLES: ${currentBundle.config.cycles}`,
         `CANVAS: ${canvas?.width || 0}×${canvas?.height || 0}`,
         `DISPLAY: ${Math.round(rect?.width || 0)}×${Math.round(rect?.height || 0)}`,
@@ -949,7 +987,10 @@ window.JUNIAD.userDisk = window.JUNIAD.userDisk || {};
     crtScreen = screen;
     await restoreSaved();
     render();
-    screen.addEventListener("juniad:user-dos-exit", onExit, { once: true });
+    screen._juniadDosExitHandler ||= () => {};
+    screen.removeEventListener("juniad:user-dos-exit", screen._juniadDosExitHandler);
+    screen._juniadDosExitHandler = onExit;
+    screen.addEventListener("juniad:user-dos-exit", screen._juniadDosExitHandler);
   }
 
   window.JUNIAD.userDisk = { renderPanel, stop: stopCurrentDos };

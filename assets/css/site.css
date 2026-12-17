@@ -292,7 +292,20 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 .terminal-command {
-  margin-top: -8px;
+  position: fixed;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.dos-performance-mode .terminal-command {
+  display: none;
 }
 
 .crt-monitor {
@@ -365,6 +378,41 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background: radial-gradient(ellipse at center, transparent 56%, rgba(0,0,0,0.58) 100%);
 }
 
+.crt-screen:focus { outline: none; }
+
+.crt-screen.has-direct-input .screen-prompt {
+  visibility: hidden;
+}
+
+.crt-screen.has-direct-input .boot-screen > p:last-child {
+  visibility: hidden;
+}
+
+.crt-direct-prompt {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 30px;
+  z-index: 4;
+  margin: 0;
+  color: var(--terminal);
+  font: 700 13px/1 "JetBrains Mono", monospace;
+  white-space: nowrap;
+  text-shadow: 0 0 6px rgba(95, 255, 125, 0.55);
+  pointer-events: none;
+}
+
+.crt-direct-prompt:empty {
+  display: none;
+}
+
+.crt-direct-prompt .terminal-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  height: 1em;
+  vertical-align: 0;
+}
+
 .screen-content { position: relative; z-index: 2; padding: 24px 40px; font-size: 13px; line-height: 1.45; }
 .screen-content p { margin: 0; }
 .screen-spacer { margin-top: 20px !important; }
@@ -394,6 +442,106 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .screen-prompt > span:not(.terminal-cursor) { color: #76ee8d; }
 .screen-error { color: #ff9e78; }
 .terminal-cursor { display: inline-block; width: 8px; height: 1em; margin-left: 4px; vertical-align: -2px; background: var(--terminal); animation: blink 900ms steps(1) infinite; }
+
+.matrix-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  color: #65ff81;
+  background: #010704;
+  font-family: "JetBrains Mono", monospace;
+  text-align: center;
+}
+
+.matrix-streams {
+  position: absolute;
+  inset: -30% 0 0;
+  display: flex;
+  justify-content: space-around;
+  overflow: hidden;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.matrix-streams span {
+  display: block;
+  width: 10px;
+  overflow: hidden;
+  color: #6bff82;
+  font-size: 10px;
+  line-height: 1.2;
+  word-break: break-all;
+  writing-mode: vertical-rl;
+  text-shadow: 0 0 7px #54f76a;
+  animation: matrix-fall var(--fall-duration) linear var(--fall-delay) infinite;
+}
+
+.matrix-screen p {
+  position: relative;
+  z-index: 1;
+  margin: 36% 0 8px;
+  font-weight: 800;
+  text-shadow: 0 0 12px #55ff71;
+}
+
+.matrix-screen small {
+  position: relative;
+  z-index: 1;
+  color: #3e9250;
+}
+
+@keyframes matrix-fall {
+  from { transform: translateY(-45%); }
+  to { transform: translateY(100%); }
+}
+
+.mac-1984-screen {
+  display: grid !important;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.mac-1984-face {
+  width: 62px;
+  height: 62px;
+  margin-bottom: 18px;
+  border: 2px solid #8fe69d;
+  color: #9affaa;
+  background: #071108;
+  font: 800 34px/58px "JetBrains Mono", monospace;
+}
+
+.mac-1984-screen p { margin: 4px 0; }
+.mac-1984-progress { width: 180px; height: 7px; margin-top: 14px !important; border: 1px solid #5b9d68; }
+.mac-1984-progress span { display: block; width: 100%; height: 100%; background: #8fe69d; transform-origin: left; animation: mac-load 3.5s steps(12) both; }
+.mac-1984-screen small { margin-top: 12px; color: #477a51; }
+@keyframes mac-load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.fake-format-screen {
+  display: grid !important;
+  align-content: center;
+  gap: 12px;
+}
+
+.fake-format-screen p { margin: 0; }
+.fake-format-track {
+  height: 18px;
+  padding: 2px;
+  border: 1px solid #6b9d74;
+  background: #030804;
+}
+
+.fake-format-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #7cff91 0 8px, #4fcf66 8px 10px);
+  box-shadow: 0 0 8px rgba(95, 255, 125, 0.42);
+  transition: width 90ms linear;
+}
+
+.fake-format-detail { color: #579568; }
 
 .dino-screen { height: 100%; padding: 18px 24px 14px; }
 .dino-heading { display: flex; justify-content: space-between; color: #8fe6a0; font: 700 10px "JetBrains Mono", monospace; }
@@ -472,6 +620,19 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .terminal-command input { flex: 1; min-width: 0; padding: 12px 9px; border: 0; outline: 0; color: #d4ffdc; background: transparent; caret-color: var(--terminal); }
 .terminal-command input::placeholder { color: #41624a; }
 .terminal-command button { align-self: stretch; padding: 0 17px; border: 0; border-left: 1px solid #2e3b35; color: #9de2aa; background: #15251a; font: 700 10px "JetBrains Mono", monospace; cursor: pointer; }
+
+.terminal-command {
+  position: fixed !important;
+  left: -9999px !important;
+  top: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 
 .disk-library {
   align-self: start;
@@ -745,6 +906,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .disk-tab-art { display: block; width: 84px; height: 84px; overflow: hidden; }
 .disk-tab-art svg { width: 100%; height: 100%; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); }
 .disk-tab-art img { width: 100%; height: 100%; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); }
+.disk-tab-art .disk-tab-custom-art { object-fit: cover; padding: 4px; box-sizing: border-box; background: #efebe3; border-radius: 3px; }
 .disk-tab-copy { min-width: 0; }
 .disk-tab-copy strong { display: block; overflow: hidden; font-size: 12px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
 .disk-tab-copy small { display: block; margin-top: 6px; color: #8793a0; font: 700 10px "JetBrains Mono", monospace; letter-spacing: 0.04em; }
@@ -1221,6 +1383,11 @@ body.dos-performance-mode .ipod-player {
   filter: none;
 }
 
+body.dos-performance-mode *:not(.user-dos-screen):not(.user-dos-screen *) {
+  animation: none !important;
+  transition: none !important;
+}
+
 body.dos-performance-mode .terminal-command {
   opacity: 0.45;
   pointer-events: none;
@@ -1230,17 +1397,21 @@ body.dos-performance-mode .terminal-command {
 .user-dos-viewport { width: 100%; height: calc(100% - 34px); overflow: hidden; background: #000; }
 .user-dos-toolbar { display: flex; justify-content: flex-end; gap: 5px; height: 24px; padding: 2px; background: #000; }
 .user-dos-toolbar button { padding: 4px 8px; border: 1px solid #4eaa63; color: #b9ffc5; background: rgba(43,126,60,0.16); font: 700 10px "JetBrains Mono", monospace; cursor: pointer; }
-.user-dos-viewport:fullscreen { width: 100vw; height: 100vh; }
 .crt-screen.is-dos-mode.dos-crt-effects-off::before,
 .crt-screen.is-dos-mode.dos-crt-effects-off::after {
   display: none;
 }
 
+.crt-screen.is-dos-mode::before,
+.crt-screen.is-dos-mode::after {
+  display: none;
+}
+
 .crt-screen.is-dos-mode {
-  left: 11.8%;
-  top: 12.7%;
-  width: 76.8%;
-  height: 57.8%;
+  left: 15%;
+  top: 14.78%;
+  width: 71.4%;
+  height: 53.69%;
   border-radius: 0;
   box-shadow: none;
   filter: none;
@@ -1263,11 +1434,7 @@ body.dos-performance-mode .disk-tab {
 
 .user-dos-screen {
   position: absolute;
-  inset: auto;
-  left: 5%;
-  top: 5%;
-  width: 90%;
-  height: 90%;
+  inset: 0;
   padding: 0;
   overflow: hidden;
   background: #000;
@@ -1275,13 +1442,39 @@ body.dos-performance-mode .disk-tab {
 
 .user-dos-viewport {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
   height: calc(100% - 24px);
   overflow: hidden;
   background: #000;
+}
+
+.crt-screen.is-dos-mode:not(.dos-crt-effects-off) .user-dos-viewport::before,
+.crt-screen.is-dos-mode:not(.dos-crt-effects-off) .user-dos-viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.crt-screen.is-dos-mode:not(.dos-crt-effects-off) .user-dos-viewport::before {
+  z-index: 4;
+  background: repeating-linear-gradient(transparent 0 2px, rgba(0,0,0,0.2) 3px 4px);
+  mix-blend-mode: multiply;
+  opacity: 0.42;
+}
+
+.crt-screen.is-dos-mode:not(.dos-crt-effects-off) .user-dos-viewport::after {
+  z-index: 5;
+  background: radial-gradient(ellipse at center, transparent 56%, rgba(0,0,0,0.58) 100%);
+  opacity: 0.72;
+}
+
+.user-dos-viewport > :first-child:not(canvas) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .user-dos-viewport > * {
@@ -1291,10 +1484,6 @@ body.dos-performance-mode .disk-tab {
 
 .user-dos-viewport canvas {
   display: block;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  object-fit: contain;
-  transform: translateZ(0);
 }
 
 .user-dos-viewport.dos-render-pixelated canvas {
@@ -1306,9 +1495,114 @@ body.dos-performance-mode .disk-tab {
   image-rendering: auto;
 }
 
-.user-dos-viewport:fullscreen > * {
-  width: 100% !important;
-  height: 100% !important;
+.user-dos-viewport canvas {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  max-width: none !important;
+  max-height: none !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.main-disk-settings-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.74);
+}
+
+.main-disk-settings-dialog {
+  display: grid;
+  gap: 9px;
+  width: min(440px, calc(100vw - 36px));
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid #4a5664;
+  border-radius: 6px;
+  color: #d8e0e8;
+  background: #10161d;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.main-disk-settings-dialog > label {
+  display: grid;
+  gap: 4px;
+  color: #8995a2;
+  font: 700 10px "JetBrains Mono", monospace;
+}
+
+.main-disk-settings-dialog input,
+.main-disk-settings-dialog textarea,
+.main-disk-settings-dialog select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  box-sizing: border-box;
+  border: 1px solid #394350;
+  color: #d8e0e8;
+  background: #080d12;
+  font: 10px "JetBrains Mono", monospace;
+}
+
+.main-disk-editor-preview {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  border: 1px solid #303946;
+  background: #080d12;
+}
+
+.main-disk-editor-preview img {
+  max-width: 130px;
+  max-height: 130px;
+  object-fit: contain;
+}
+
+.main-disk-upload {
+  padding: 8px;
+  border: 1px dashed #596575;
+  cursor: pointer;
+}
+
+.main-disk-editor-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.main-disk-editor-actions button {
+  padding: 8px 5px;
+  border: 1px solid #596575;
+  color: #cbd4de;
+  background: #121920;
+  font: 700 9px "JetBrains Mono", monospace;
+  cursor: pointer;
+}
+
+.main-disk-editor-actions button:last-child {
+  border-color: #8b6d2d;
+  color: #f1cf77;
+  background: #211b10;
+}
+
+.admin-library-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.admin-library-actions button {
+  padding: 9px 6px;
+  border: 1px dashed #8b6d2d;
+  color: #f1cf77;
+  background: #17130b;
+  font: 700 9px "JetBrains Mono", monospace;
+  cursor: pointer;
 }
 
 footer { padding: 22px; border-top: 1px solid #202731; color: #59636f; text-align: center; font: 10px "JetBrains Mono", monospace; }

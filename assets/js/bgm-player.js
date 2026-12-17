@@ -44,11 +44,13 @@ window.JUNIAD = window.JUNIAD || {};
   let volumeOpen = false;
   let hideTimer = null;
   let wasPlayingBeforeDos = false;
+  let dosActive = false;
 
   audio.preload = "metadata";
   audio.volume = 0.42;
 
   function keepPlayerOpen() {
+    if (dosActive) return;
     player.classList.add("is-open");
     window.clearTimeout(hideTimer);
     hideTimer = window.setTimeout(() => {
@@ -57,6 +59,7 @@ window.JUNIAD = window.JUNIAD || {};
   }
 
   function peekPlayer() {
+    if (dosActive) return;
     if (player.classList.contains("is-open")) return;
     player.classList.remove("is-peeking");
     void player.offsetWidth;
@@ -303,11 +306,15 @@ window.JUNIAD = window.JUNIAD || {};
   });
 
   window.addEventListener("juniad:dos-start", () => {
+    dosActive = true;
+    window.clearTimeout(hideTimer);
+    player.classList.remove("is-open", "is-peeking");
     wasPlayingBeforeDos = !audio.paused;
     if (wasPlayingBeforeDos) audio.pause();
   });
 
   window.addEventListener("juniad:dos-stop", () => {
+    dosActive = false;
     if (wasPlayingBeforeDos) audio.play().catch(showPlaybackError);
     wasPlayingBeforeDos = false;
   });

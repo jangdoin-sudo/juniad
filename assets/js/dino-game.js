@@ -2,7 +2,7 @@ window.JUNIAD = window.JUNIAD || {};
 window.JUNIAD.games = window.JUNIAD.games || {};
 
 window.JUNIAD.games.dino = (function createDinoGame() {
-  const TEST_START_SCORE = 100000;
+  const TEST_START_SCORE = 0;
   let stopCurrent = null;
 
   function start(container) {

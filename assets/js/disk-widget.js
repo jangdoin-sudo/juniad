@@ -10,6 +10,9 @@ window.JUNIAD.diskAssets = [
 
 window.JUNIAD.widgets.diskCard = function diskCard(project) {
   const development = project.status === "development";
+  const customArt = project.thumbnailDataUrl
+    ? `<img class="disk-tab-custom-art" src="${project.thumbnailDataUrl}" alt="" />`
+    : `<img src="${window.JUNIAD.diskAssets[project.diskArtIndex || 0]}" alt="" />`;
 
   return `
     <button
@@ -19,10 +22,11 @@ window.JUNIAD.widgets.diskCard = function diskCard(project) {
       draggable="true"
       aria-label="${project.title} 디스크 삽입"
       style="--disk-glow: ${project.glowColor};"
+      title="더블클릭하여 디스크 설정"
     >
       <span class="disk-tab-number">${project.diskNo}</span>
       <span class="disk-tab-art">
-        <img src="${window.JUNIAD.diskAssets[project.diskArtIndex || 0]}" alt="" />
+        ${customArt}
       </span>
       <span class="disk-tab-copy">
         <strong>${project.title}</strong>

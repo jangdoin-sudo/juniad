@@ -6,7 +6,9 @@ window.JUNIAD.userDisk = window.JUNIAD.userDisk || {};
   const STORE_NAME = "files";
   const MAX_ZIP_SIZE = 100 * 1024 * 1024;
   const MAX_UNPACKED_SIZE = 250 * 1024 * 1024;
+  const MAX_SINGLE_FILE_SIZE = 50 * 1024 * 1024;
   const MAX_FILES = 2000;
+  const ALLOWED_THUMBNAIL_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
   const DISK_ASSETS = [
     "./assets/disk-amber.svg",
     "./assets/disk-green.svg",
@@ -271,6 +273,7 @@ window.JUNIAD.userDisk = window.JUNIAD.userDisk || {};
     const normalized = path.replaceAll("\\", "/");
     return normalized &&
       !normalized.startsWith("/") &&
+      !/^[A-Za-z]:/.test(normalized) &&
       !normalized.split("/").some(part => part === ".." || part === "." || part.includes("\0"));
   }
 
@@ -283,9 +286,18 @@ window.JUNIAD.userDisk = window.JUNIAD.userDisk || {};
     const files = Object.values(zip.files).filter(entry => !entry.dir);
     if (files.length > MAX_FILES) throw new Error("ZIP 내부 파일은 2,000개 이하만 지원합니다.");
     if (files.some(entry => !safePath(entry.name))) throw new Error("안전하지 않은 파일 경로가 포함되어 있습니다.");
+    if (files.some(entry => ((entry.unixPermissions || 0) & 0o170000) === 0o120000)) {
+      throw new Error("ZIP 내부 심볼릭 링크는 지원하지 않습니다.");
+    }
 
     const unpackedSize = files.reduce((sum, entry) => sum + (entry._data?.uncompressedSize || 0), 0);
     if (unpackedSize > MAX_UNPACKED_SIZE) throw new Error("압축 해제 후 250MB 이하만 지원합니다.");
+    if (files.some(entry => (entry._data?.uncompressedSize || 0) > MAX_SINGLE_FILE_SIZE)) {
+      throw new Error("ZIP 내부 단일 파일은 50MB 이하만 지원합니다.");
+    }
+    if (file.size && unpackedSize / Math.max(1, file.size) > 500) {
+      throw new Error("비정상적인 압축률의 ZIP은 지원하지 않습니다.");
+    }
 
     const executables = files
       .map(entry => entry.name)
@@ -482,10 +494,10 @@ window.JUNIAD.userDisk = window.JUNIAD.userDisk || {};
       <div class="user-disk-panel">
         <div class="user-disk-collection">
             ${savedDisks.map((disk, index) => `
-              <button type="button" class="user-disk-card ${record?.id === disk.id ? "is-selected" : ""}" data-saved-disk="${disk.id}">
+              <button type="button" class="user-disk-card ${record?.id === disk.id ? "is-selected" : ""}" data-saved-disk="${escapeHtml(String(disk.id))}">
                 <span class="user-disk-mini user-disk-art" title="${escapeHtml(disk.title)}">
-                  <img src="${DISK_ASSETS[(disk.artIndex ?? index) % 4]}" alt="" />
-                  ${disk.thumbnailBlob ? `<img class="user-disk-thumbnail" data-thumbnail-id="${disk.id}" style="${thumbnailStyle(disk.thumbnailBox)}" alt="" />` : ""}
+                  <img src="${DISK_ASSETS[(Number(disk.artIndex) || 0) % 4]}" alt="" />
+                  ${disk.thumbnailBlob ? `<img class="user-disk-thumbnail" data-thumbnail-id="${escapeHtml(String(disk.id))}" style="${thumbnailStyle(disk.thumbnailBox)}" alt="" />` : ""}
                 </span>
                 <strong class="user-disk-name">${escapeHtml(disk.title)}</strong>
               </button>
@@ -586,7 +598,7 @@ window.JUNIAD.userDisk = window.JUNIAD.userDisk || {};
     const record = {
       ...savedRecord,
       config: normalizeConfig(savedRecord.config),
-      artIndex: savedRecord.artIndex ?? 0
+      artIndex: Math.abs(Number(savedRecord.artIndex) || 0) % DISK_ASSETS.length
     };
     document.querySelector(".dos-settings-modal")?.remove();
     const modal = document.createElement("div");
@@ -688,7 +700,7 @@ window.JUNIAD.userDisk = window.JUNIAD.userDisk || {};
     async function handleThumbnailUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
-      if (!file.type.startsWith("image/")) return;
+      if (!ALLOWED_THUMBNAIL_TYPES.has(file.type)) return;
       if (file.size > 2 * 1024 * 1024) {
         event.target.value = "";
         return;
@@ -897,6 +909,7 @@ window.JUNIAD.userDisk = window.JUNIAD.userDisk || {};
       const config = currentBundle.config;
       dosInstance = window.Dos(viewport, {
         url,
+        pathPrefix: "./assets/vendor/jsdos/emulators/",
         autoStart: true,
         kiosk: true,
         theme: "night",

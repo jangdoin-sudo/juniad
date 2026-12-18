@@ -131,18 +131,7 @@ window.JUNIAD.mainDiskLibrary = (function createMainDiskLibrary() {
   }
 
   function normalizeVideo(video) {
-    const parsed = new URL(video.url);
-    const videoId = parsed.hostname === "youtu.be"
-      ? parsed.pathname.slice(1)
-      : parsed.searchParams.get("v");
-    Object.assign(video, {
-      library: "video",
-      provider: "youtube",
-      videoId,
-      thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`,
-      embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=0&playsinline=1&controls=1&rel=0&modestbranding=1`
-    });
-    return video;
+    return Object.assign(video, window.JUNIAD.createYouTubeVideo(video));
   }
 
   function exportSource(kind) {

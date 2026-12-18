@@ -282,12 +282,12 @@ window.JUNIAD = window.JUNIAD || {};
     const development = project.status === "development";
     crtScreen.innerHTML = `
       <div class="screen-content project-screen">
-        <div class="screen-command">A:\\&gt; LOAD ${project.diskNo}</div>
+        <div class="screen-command">A:\\&gt; LOAD ${escapeHtml(project.diskNo)}</div>
         <p class="screen-ok">DISK READ COMPLETE</p>
         <div class="screen-rule"></div>
-        <p class="screen-kicker">${project.diskNo} // ${development ? "DEVELOPMENT" : "PUBLIC BUILD"}</p>
-        <h2>${project.title}</h2>
-        <p class="screen-description">${project.description}</p>
+        <p class="screen-kicker">${escapeHtml(project.diskNo)} // ${development ? "DEVELOPMENT" : "PUBLIC BUILD"}</p>
+        <h2>${escapeHtml(project.title)}</h2>
+        <p class="screen-description">${escapeHtml(project.description)}</p>
         <dl>
           <div><dt>CATEGORY</dt><dd>${project.category === "media" ? "AUDIO / VIDEO" : "SIMULATION / MATH"}</dd></div>
           <div><dt>HOST</dt><dd>${development ? "LOCAL PROJECT" : "WEB / CLIENT-SIDE"}</dd></div>
@@ -295,7 +295,7 @@ window.JUNIAD = window.JUNIAD || {};
         </dl>
         <div class="screen-actions">
           <button type="button" data-action="run" ${development ? "disabled" : ""}>${development ? "RUN UNAVAILABLE" : "[ RUN PROGRAM ]"}</button>
-          <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">[ VIEW SOURCE ]</a>
+          <a href="${window.JUNIAD.safeHttpUrl(project.repoUrl)}" target="_blank" rel="noopener noreferrer">[ VIEW SOURCE ]</a>
         </div>
         <p class="screen-prompt">A:\\&gt; <span>RUN</span><span class="terminal-cursor"></span></p>
       </div>
@@ -511,7 +511,12 @@ window.JUNIAD = window.JUNIAD || {};
     }
 
     renderMessage([`Executing ${selectedProject.title}...`, "Opening program in a new browser tab."]);
-    window.open(selectedProject.launchUrl, "_blank", "noopener,noreferrer");
+    const launchUrl = window.JUNIAD.safeHttpUrl(selectedProject.launchUrl);
+    if (launchUrl === "#") {
+      renderMessage(["Launch URL blocked.", "Only HTTP and HTTPS addresses are allowed."], true);
+      return;
+    }
+    window.open(launchUrl, "_blank", "noopener,noreferrer");
   }
 
   function launchDino() {
@@ -669,6 +674,14 @@ window.JUNIAD = window.JUNIAD || {};
           ? Number(control.value)
           : control.value.trim();
       });
+      if (window.JUNIAD.safeHttpUrl(values.launchUrl) === "#") {
+        modal.querySelector("[data-main-disk-field='launchUrl']").focus();
+        return;
+      }
+      if (window.JUNIAD.safeHttpUrl(values.repoUrl) === "#") {
+        modal.querySelector("[data-main-disk-field='repoUrl']").focus();
+        return;
+      }
       Object.assign(project, values, { thumbnailDataUrl });
       if (isNew) projects.push(project);
       await window.JUNIAD.mainDiskLibrary.save(project, "disk");
@@ -721,7 +734,12 @@ window.JUNIAD = window.JUNIAD || {};
             : control.value.trim();
       });
       Object.assign(video, next);
-      window.JUNIAD.mainDiskLibrary.normalizeVideo(video);
+      try {
+        window.JUNIAD.mainDiskLibrary.normalizeVideo(video);
+      } catch (error) {
+        modal.querySelector("[data-main-video-field='url']").focus();
+        return;
+      }
       if (isNew) videos.push(video);
       await window.JUNIAD.mainDiskLibrary.save(video, "video");
       close();
@@ -737,13 +755,13 @@ window.JUNIAD = window.JUNIAD || {};
     crtScreen.innerHTML = `
       <div class="screen-content video-screen">
         <div class="video-stage">
-          <img src="${video.thumbnailUrl}" alt="${video.title}" />
+          <img src="${escapeHtml(video.thumbnailUrl)}" alt="${escapeHtml(video.title)}" />
           <button type="button" class="crt-video-play" data-video-action="play">▶ PLAY VIDEO</button>
         </div>
         <div class="video-controls">
           <button type="button" data-video-action="back">← BACK</button>
           <button type="button" data-video-action="fullscreen">[ FULLSCREEN ]</button>
-          <a href="${video.url}" target="_blank" rel="noopener noreferrer">[ YOUTUBE ↗ ]</a>
+          <a href="${window.JUNIAD.safeHttpUrl(video.url)}" target="_blank" rel="noopener noreferrer">[ YOUTUBE ↗ ]</a>
         </div>
       </div>
     `;

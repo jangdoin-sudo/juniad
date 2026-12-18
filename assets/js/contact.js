@@ -277,10 +277,33 @@ window.JUNIAD = window.JUNIAD || {};
   window.addEventListener("keydown", event => {
     if (event.key === "Escape" && !modal.hidden) setOpen(false);
   });
-  form.addEventListener("submit", () => {
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (submitted) return;
     submitted = true;
     status.textContent = "TRANSMITTING...";
-    form.querySelector("button[type='submit']").disabled = true;
+    const submitButton = form.querySelector("button[type='submit']");
+    submitButton.disabled = true;
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/jangdoin@gmail.com", {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: new FormData(form)
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.success === "false" || result?.success === false) {
+        throw new Error(`Submission failed: ${response.status}`);
+      }
+      status.textContent = "MESSAGE SENT";
+      form.reset();
+      window.setTimeout(() => setOpen(false), 1800);
+    } catch (error) {
+      console.warn("Could not send contact message:", error);
+      status.textContent = "SEND FAILED / TRY AGAIN";
+    } finally {
+      submitButton.disabled = false;
+      submitted = false;
+    }
   });
   modal.querySelectorAll("[data-phone-key]").forEach(button => {
     button.addEventListener("mousedown", event => event.preventDefault());
@@ -372,13 +395,5 @@ window.JUNIAD = window.JUNIAD || {};
       }
       field.dispatchEvent(new Event("input", { bubbles: true }));
     });
-  });
-  document.querySelector(".contact-submit-frame").addEventListener("load", () => {
-    if (!submitted) return;
-    status.textContent = "MESSAGE SENT";
-    form.reset();
-    form.querySelector("button[type='submit']").disabled = false;
-    window.setTimeout(() => setOpen(false), 1800);
-    submitted = false;
   });
 })();

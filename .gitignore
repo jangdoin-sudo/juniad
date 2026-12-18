@@ -1,3 +1,7 @@
 backend/.env.local
 *.env.local
+.env
+*.env
+service-account*.json
+credentials*.json
 dist/

@@ -76,24 +76,5 @@ window.JUNIAD.projects = [
     repoUrl: "https://github.com/jangdoin-sudo/k-lotto-pattern-finder",
     featured: true,
     order: 40
-  },
-  {
-    id: "shorts-maker-studio",
-    diskNo: "DISK 05",
-    title: "Shorts Maker Studio",
-    category: "media",
-    library: "disk",
-    tags: ["video", "utility", "development"],
-    status: "development",
-    accentBg: "bg-fuchsia-400",
-    accentText: "text-fuchsia-950",
-    glowColor: "rgba(232, 121, 249, 0.25)",
-    diskArtIndex: 3,
-    artwork: "shorts",
-    description: "세로형 숏폼 영상 컷 편집, 자막 오버레이, 빠른 브라우저 렌더링 지원 툴",
-    launchUrl: "https://github.com/jangdoin-sudo",
-    repoUrl: "https://github.com/jangdoin-sudo",
-    featured: true,
-    order: 50
   }
 ];

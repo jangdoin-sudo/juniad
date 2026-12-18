@@ -88,6 +88,7 @@ window.JUNIAD.mainDiskLibrary = (function createMainDiskLibrary() {
   }
 
   async function load() {
+    const removedIds = new Set(["shorts-maker-studio"]);
     if (localStorage.getItem("juniad-video-library-version") !== "2") {
       const db = await openDatabase();
       try {
@@ -109,7 +110,13 @@ window.JUNIAD.mainDiskLibrary = (function createMainDiskLibrary() {
       }
     }
     const records = await readAll();
-    records.forEach(record => apply(record.id, record, record.kind || "disk"));
+    for (const record of records) {
+      if (record.kind !== "video" && removedIds.has(record.id)) {
+        await remove(record.id, "disk");
+        continue;
+      }
+      apply(record.id, record, record.kind || "disk");
+    }
     return window.JUNIAD.projects;
   }
 

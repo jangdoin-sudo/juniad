@@ -65,19 +65,5 @@ window.JUNIAD.artworks = {
         <circle cx="90" cy="38" r="8" fill="#1e293b" stroke="#475569"/><text x="90" y="40.5" fill="#94a3b8">45</text>
       </g>
     </svg>
-  `,
-  shorts: `
-    <svg viewBox="0 0 120 56" class="w-full h-full" aria-hidden="true">
-      <rect width="120" height="56" rx="4" fill="#12141c"/>
-      <rect x="12" y="14" width="28" height="6" rx="1.5" fill="#475569"/>
-      <rect x="12" y="24" width="22" height="6" rx="1.5" fill="#c084fc" opacity="0.7"/>
-      <rect x="12" y="34" width="26" height="6" rx="1.5" fill="#475569"/>
-      <rect x="48" y="6" width="24" height="44" rx="3" fill="#1e1b4b" stroke="#c084fc" stroke-width="1.5"/>
-      <polygon points="57,22 57,32 65,27" fill="#e879f9"/>
-      <rect x="52" y="38" width="16" height="3" rx="1" fill="#f0abfc"/>
-      <rect x="80" y="14" width="28" height="6" rx="1.5" fill="#e879f9" opacity="0.8"/>
-      <rect x="80" y="24" width="20" height="6" rx="1.5" fill="#475569"/>
-      <rect x="80" y="34" width="25" height="6" rx="1.5" fill="#c084fc" opacity="0.6"/>
-    </svg>
   `
 };

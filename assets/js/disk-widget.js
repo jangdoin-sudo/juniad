@@ -54,7 +54,7 @@ window.JUNIAD.widgets.videoCard = function videoCard(video) {
       </span>
       <span class="disk-tab-copy">
         <strong>${video.title}</strong>
-        <small>${video.tags.join(" / ").toUpperCase()}</small>
+        <small>${video.channel || video.tags.join(" / ").toUpperCase()}</small>
       </span>
     </button>
   `;

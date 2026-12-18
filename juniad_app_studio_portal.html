@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/css/site.css" />
+  <link rel="stylesheet" href="./assets/css/site.css?v=ipod-left10" />
   <script>
     tailwind.config = {
       theme: {
@@ -35,7 +35,7 @@
       <nav class="header-links" aria-label="Social and contact links">
         <a class="is-disabled" href="#" aria-disabled="true" title="X 링크 준비 중">X</a>
         <a class="is-disabled" href="#" aria-disabled="true" title="YouTube 링크 준비 중">YOUTUBE</a>
-        <a class="contact-link" href="mailto:jangdoin@gmail.com">CONTACT US</a>
+        <a class="contact-link" href="#contact" data-contact-open>CONTACT US</a>
       </nav>
     </header>
     <main class="workstation-layout">
@@ -127,15 +127,56 @@
     © 2026 JUNIAD APP STUDIO · ALL DISKS WRITE-PROTECTED &amp; HOSTED ON GITHUB PAGES
   </footer>
 
+  <section class="contact-modal" data-contact-modal hidden aria-label="Contact JUNIAD">
+    <button type="button" class="contact-modal-backdrop" data-contact-close aria-label="Close contact form"></button>
+    <div class="contact-phone">
+      <button type="button" class="contact-modal-close" data-contact-close aria-label="Close contact form">×</button>
+      <img src="./assets/nokia_lcd_screen.png" alt="" class="phone-idle-screen">
+      <form class="phone-contact-screen" action="https://formsubmit.co/jangdoin@gmail.com" method="POST" target="contactSubmitFrame" data-contact-form>
+        <div class="phone-signal">CONTACT US <span class="phone-network" aria-label="Signal strong"><i></i><i></i><i></i> 3G</span></div>
+        <label>NAME<input name="name" maxlength="40" autocomplete="name" required></label>
+        <label>EMAIL<input type="email" name="email" maxlength="100" autocomplete="email" required></label>
+        <label>MESSAGE<textarea name="message" maxlength="240" rows="3" required></textarea></label>
+        <input type="hidden" name="_subject" value="[JUNIAD APP STUDIO] Contact message">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="phone-honey" tabindex="-1" autocomplete="off">
+        <button type="submit">SEND MESSAGE</button>
+        <p class="phone-contact-status" data-contact-status>SEND A SHORT MESSAGE</p>
+      </form>
+      <img src="./assets/retro_nokia_phone.svg" alt="Retro Nokia phone contact form" class="contact-phone-art">
+      <div class="phone-keypad-hitbox" aria-label="Nokia keypad input">
+        <button type="button" data-phone-key="menu" class="phone-key-menu" aria-label="Menu or select"></button>
+        <button type="button" data-phone-key="clear" class="phone-key-clear" aria-label="Clear"></button>
+        <button type="button" data-phone-key="prev" class="phone-key-prev" aria-label="Previous field"></button>
+        <button type="button" data-phone-key="next" class="phone-key-next" aria-label="Next field"></button>
+        <button type="button" data-phone-key="0" class="phone-key key-0" aria-label="0"></button>
+        <button type="button" data-phone-key="1" class="phone-key key-1" aria-label="1"></button>
+        <button type="button" data-phone-key="2" class="phone-key key-2" aria-label="2 abc"></button>
+        <button type="button" data-phone-key="3" class="phone-key key-3" aria-label="3 def"></button>
+        <button type="button" data-phone-key="4" class="phone-key key-4" aria-label="4 ghi"></button>
+        <button type="button" data-phone-key="5" class="phone-key key-5" aria-label="5 jkl"></button>
+        <button type="button" data-phone-key="6" class="phone-key key-6" aria-label="6 mno"></button>
+        <button type="button" data-phone-key="7" class="phone-key key-7" aria-label="7 pqrs"></button>
+        <button type="button" data-phone-key="8" class="phone-key key-8" aria-label="8 tuv"></button>
+        <button type="button" data-phone-key="9" class="phone-key key-9" aria-label="9 wxyz"></button>
+        <button type="button" data-phone-key="*" class="phone-key key-star" aria-label="Star change case"></button>
+        <button type="button" data-phone-key="#" class="phone-key key-hash" aria-label="Hash space"></button>
+      </div>
+    </div>
+    <iframe name="contactSubmitFrame" class="contact-submit-frame" title="Contact form submission"></iframe>
+  </section>
+
   <script src="./assets/js/site-config.js"></script>
+  <script src="./assets/js/visitor-counter.js?v=visitor-demo2"></script>
   <script src="./assets/js/project-artworks.js"></script>
   <script src="./assets/js/project-data.js"></script>
-  <script src="./assets/js/video-data.js"></script>
-  <script src="./assets/js/main-disk-library.js?v=library-admin2"></script>
-  <script src="./assets/js/disk-widget.js?v=main-disk1"></script>
+  <script src="./assets/js/video-data.js?v=video-nebbed1"></script>
+  <script src="./assets/js/main-disk-library.js?v=single-video2"></script>
+  <script src="./assets/js/disk-widget.js?v=video-nebbed1"></script>
   <script src="./assets/js/dino-game.js?v=dino-reset-score1"></script>
   <script src="./assets/js/user-disk.js?v=dosboxx25"></script>
-  <script src="./assets/js/app.js?v=hidden-commands1"></script>
+  <script src="./assets/js/app.js?v=visitor-demo1"></script>
   <script src="./assets/js/bgm-player.js?v=dos-freeze13"></script>
+  <script src="./assets/js/contact.js?v=nokia-snake2"></script>
 </body>
 </html>

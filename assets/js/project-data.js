@@ -53,7 +53,7 @@ window.JUNIAD.projects = [
     diskArtIndex: 1,
     artwork: "particle",
     description: "입자 간 인력·척력 규칙으로 창발적 인공생명 생태계를 탐구하는 시뮬레이터",
-    launchUrl: "https://particlelife.art",
+    launchUrl: "https://jangdoin-sudo.github.io/ParticleLifeSim-v1/",
     repoUrl: "https://github.com/jangdoin-sudo/ParticleLifeSim-v1",
     featured: true,
     order: 30

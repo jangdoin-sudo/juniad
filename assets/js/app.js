@@ -164,6 +164,8 @@ window.JUNIAD = window.JUNIAD || {};
         <p>Copyright (C) 2026 JUNIAD</p>
         <p>Memory test ........ 640K OK</p>
         <p>Disk controller .... ONLINE</p>
+        <p>Visitors today ... <span data-visitor-today>${String(window.JUNIAD.visitorCounter?.getDaily() || 0).padStart(6, "0")}</span></p>
+        <p>Visitors total ... <span data-visitor-total>${String(window.JUNIAD.visitorCounter?.getTotal() || 0).padStart(6, "0")}</span></p>
         <p class="screen-spacer">No disk mounted in DRIVE A:</p>
         <p>Select a disk from the library</p>
         <p>or drag one into the 3.25" drive.</p>
@@ -172,6 +174,13 @@ window.JUNIAD = window.JUNIAD || {};
     `;
     syncDirectPrompt();
   }
+
+  window.addEventListener("juniad:visitors-ready", event => {
+    const todayCounter = document.querySelector("[data-visitor-today]");
+    const totalCounter = document.querySelector("[data-visitor-total]");
+    if (todayCounter) todayCounter.textContent = String(event.detail.daily).padStart(6, "0");
+    if (totalCounter) totalCounter.textContent = String(event.detail.total).padStart(6, "0");
+  });
 
   function returnToBios() {
     stopFormat();

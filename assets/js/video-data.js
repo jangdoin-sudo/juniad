@@ -2,25 +2,12 @@ window.JUNIAD = window.JUNIAD || {};
 
 window.JUNIAD.videos = [
   {
-    id: "video-sample-01",
-    url: "https://youtu.be/tBJY-nRUasM?si=qH9TYF8fwYVbTlQF",
-    title: "JUNIAD VIDEO 01",
-    tags: ["sample", "demo"],
+    id: "juniad-video-01",
+    url: "https://www.youtube.com/watch?v=uerNtYhgzSw",
+    title: "daisy bell",
+    channel: "Nebbed",
+    tags: ["video", "juniad"],
     order: 10
-  },
-  {
-    id: "video-sample-02",
-    url: "https://youtu.be/UmZncnwHkaY?si=NYPz74_2_HRKG0sG",
-    title: "JUNIAD VIDEO 02",
-    tags: ["sample", "media"],
-    order: 20
-  },
-  {
-    id: "video-sample-03",
-    url: "https://youtu.be/h_rvGdSqYaU?si=QfBxM92bmbCfYlOE",
-    title: "JUNIAD VIDEO 03",
-    tags: ["sample", "showcase"],
-    order: 30
   }
 ].map(video => {
   const parsed = new URL(video.url);

@@ -88,6 +88,26 @@ window.JUNIAD.mainDiskLibrary = (function createMainDiskLibrary() {
   }
 
   async function load() {
+    if (localStorage.getItem("juniad-video-library-version") !== "2") {
+      const db = await openDatabase();
+      try {
+        await new Promise((resolve, reject) => {
+          const transaction = db.transaction(STORE_NAME, "readwrite");
+          const store = transaction.objectStore(STORE_NAME);
+          const request = store.getAll();
+          request.onsuccess = () => {
+            request.result
+              .filter(record => record.kind === "video")
+              .forEach(record => store.delete(record.id));
+          };
+          transaction.oncomplete = () => resolve();
+          transaction.onerror = () => reject(transaction.error);
+        });
+        localStorage.setItem("juniad-video-library-version", "2");
+      } finally {
+        db.close();
+      }
+    }
     const records = await readAll();
     records.forEach(record => apply(record.id, record, record.kind || "disk"));
     return window.JUNIAD.projects;

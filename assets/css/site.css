@@ -80,7 +80,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   border-radius: 3px;
   color: #aab3be;
   background: #10151b;
-  font: 700 10px "JetBrains Mono", monospace;
+  font: 700 11px "JetBrains Mono", monospace;
   letter-spacing: 0.06em;
   text-decoration: none;
   white-space: nowrap;
@@ -698,8 +698,8 @@ body.dos-performance-mode .terminal-command {
 .ipod-player {
   position: absolute;
   z-index: 3;
-  left: -75px;
-  bottom: 92px;
+  left: -85px;
+  bottom: 25px;
   width: 210px;
   aspect-ratio: 420 / 700;
   transform: translateX(0);
@@ -1606,6 +1606,295 @@ body.dos-performance-mode .disk-tab {
 }
 
 footer { padding: 22px; border-top: 1px solid #202731; color: #59636f; text-align: center; font: 10px "JetBrains Mono", monospace; }
+
+.contact-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.74);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.contact-modal[hidden] {
+  display: block;
+  inset: auto;
+  left: calc(50% + 210px) !important;
+  right: auto !important;
+  top: 490px;
+  width: 150px;
+  height: 308px;
+  overflow: visible;
+  padding: 0;
+  opacity: 1;
+  pointer-events: auto;
+  background: transparent;
+}
+
+.contact-modal[hidden] .contact-phone {
+  width: 150px;
+  cursor: pointer;
+}
+
+.contact-modal[hidden] .phone-contact-screen,
+.contact-modal[hidden] .contact-modal-close,
+.contact-modal[hidden] .contact-modal-backdrop,
+.contact-modal[hidden] .contact-submit-frame {
+  display: none;
+}
+
+.phone-idle-screen {
+  position: absolute;
+  z-index: 2;
+  left: 20.5%;
+  top: 27.55%;
+  width: 59.5%;
+  height: 20.45%;
+  object-fit: cover;
+  border-radius: 8px / 6px;
+  background: #aabf83;
+  pointer-events: none;
+}
+
+.contact-modal:not([hidden]) .phone-idle-screen {
+  display: none;
+}
+
+.contact-modal:not([hidden]) {
+  opacity: 1;
+  pointer-events: auto;
+}
+.contact-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  border: 0;
+  background: transparent;
+}
+
+.contact-phone {
+  position: relative;
+  z-index: 1;
+  width: min(420px, calc(100vw - 40px));
+  aspect-ratio: 400 / 822;
+  filter: drop-shadow(0 28px 32px rgba(0, 0, 0, 0.65));
+  transition: width 280ms cubic-bezier(.2,.75,.25,1), transform 280ms cubic-bezier(.2,.75,.25,1);
+}
+
+.contact-phone-art {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.contact-modal-close {
+  position: absolute;
+  right: -10px;
+  top: 0;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #596575;
+  border-radius: 50%;
+  color: #d8e0e8;
+  background: #111820;
+  font: 18px "JetBrains Mono", monospace;
+  cursor: pointer;
+}
+
+.phone-contact-screen {
+  position: absolute;
+  z-index: 2;
+  left: 20.5%;
+  top: 27.55%;
+  width: 59.5%;
+  height: 20.45%;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
+  gap: 2px;
+  padding: 7px 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: #1c2618;
+  background: #aabf83;
+  box-shadow: inset 0 0 14px rgba(38, 54, 27, 0.38);
+  font: 700 10px "JetBrains Mono", monospace;
+}
+
+.phone-signal {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(25, 38, 22, 0.4);
+  padding-bottom: 2px;
+}
+
+.phone-contact-screen label {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+}
+
+.phone-contact-screen input,
+.phone-contact-screen textarea {
+  min-width: 0;
+  width: 100%;
+  padding: 1px 3px;
+  box-sizing: border-box;
+  border: 1px solid rgba(28, 38, 24, 0.58);
+  outline: 0;
+  resize: none;
+  color: #172015;
+  background: rgba(235, 244, 199, 0.32);
+  font: 700 9px "JetBrains Mono", monospace;
+}
+
+.phone-contact-screen input:focus,
+.phone-contact-screen textarea:focus {
+  background: rgba(241, 249, 213, 0.62);
+}
+
+.phone-contact-screen label:has(textarea) {
+  align-items: start;
+  min-height: 58px;
+}
+
+.phone-contact-screen textarea {
+  height: 58px;
+}
+
+.phone-network {
+  display: inline-flex;
+  align-items: end;
+  gap: 1px;
+  line-height: 1;
+}
+
+.phone-network i {
+  display: block;
+  width: 2px;
+  background: #26351f;
+}
+
+.phone-network i:nth-child(1) { height: 3px; }
+.phone-network i:nth-child(2) { height: 5px; }
+.phone-network i:nth-child(3) { height: 7px; }
+
+.phone-contact-screen button {
+  padding: 2px 4px;
+  border: 1px solid #26351f;
+  color: #e5efbd;
+  background: #34452b;
+  font: 700 9px "JetBrains Mono", monospace;
+  cursor: pointer;
+}
+
+.phone-contact-screen button:disabled { opacity: 0.58; }
+.phone-contact-status { margin: 0; min-height: 8px; text-align: center; }
+.phone-honey { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; }
+.contact-submit-frame { display: none; }
+
+.phone-keypad-hitbox {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+
+.contact-modal:not([hidden]) .phone-keypad-hitbox { display: block; }
+.phone-keypad-hitbox button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.phone-keypad-hitbox button:active { background: rgba(255,255,255,0.18); }
+.phone-key-menu { left: 34%; top: 52%; width: 33%; height: 7%; }
+.phone-key-clear { left: 20%; top: 54.5%; width: 19%; height: 7%; }
+.phone-key-prev { left: 55%; top: 57%; width: 15%; height: 6%; }
+.phone-key-next { left: 70%; top: 54.5%; width: 15%; height: 7%; }
+.phone-key { width: 18%; height: 6%; transform-origin: center; }
+.phone-key.key-1 { left: 17%; top: 65.2%; transform: rotate(18deg); }
+.phone-key.key-2 { left: 41%; top: 66.7%; }
+.phone-key.key-3 { left: 66%; top: 65.2%; transform: rotate(-19deg); }
+.phone-key.key-4 { left: 18%; top: 72.2%; transform: rotate(17deg); }
+.phone-key.key-5 { left: 41%; top: 73.5%; }
+.phone-key.key-6 { left: 65%; top: 72%; transform: rotate(-18deg); }
+.phone-key.key-7 { left: 18.5%; top: 79%; transform: rotate(17deg); }
+.phone-key.key-8 { left: 41%; top: 80.5%; }
+.phone-key.key-9 { left: 64.5%; top: 79%; transform: rotate(-18deg); }
+.phone-key.key-star { left: 19.5%; top: 86%; transform: rotate(18deg); }
+.phone-key.key-0 { left: 41%; top: 87.5%; }
+.phone-key.key-hash { left: 63%; top: 86%; transform: rotate(-18deg); }
+
+.phone-home-screen {
+  position: absolute;
+  z-index: 3;
+  left: 20.5%;
+  top: 27.55%;
+  width: 59.5%;
+  height: 20.45%;
+  display: grid;
+  align-content: start;
+  padding: 7px 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: #1c2618;
+  background: #aabf83;
+  font: 700 10px "JetBrains Mono", monospace;
+}
+
+.phone-home-screen strong {
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(28, 38, 24, 0.42);
+  padding-bottom: 2px;
+}
+
+.phone-home-item {
+  padding: 3px 4px;
+  line-height: 1.1;
+}
+
+.phone-home-item.is-selected {
+  color: #dce8b3;
+  background: #2f4027;
+}
+
+.phone-home-screen small {
+  margin-top: 3px;
+  color: #405033;
+  font-size: 8px;
+  text-align: center;
+}
+
+.phone-snake-screen {
+  position: absolute;
+  z-index: 2;
+  left: 20.5%;
+  top: 27.55%;
+  width: 59.5%;
+  height: 20.45%;
+  display: block;
+  max-width: 59.5%;
+  max-height: 20.45%;
+  overflow: hidden;
+  border-radius: 8px / 6px;
+  background: #aabf83;
+}
+
+body.contact-modal-open { overflow: hidden; }
 
 @media (max-width: 1050px) {
   body { min-width: 1180px; overflow-x: auto; }

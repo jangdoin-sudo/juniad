@@ -168,7 +168,7 @@ window.JUNIAD = window.JUNIAD || {};
         <p>Visitors total ... <span data-visitor-total>${String(window.JUNIAD.visitorCounter?.getTotal() || 0).padStart(6, "0")}</span></p>
         <p class="screen-spacer">No disk mounted in DRIVE A:</p>
         <p>Select a disk from the library</p>
-        <p>or drag one into the 3.25" drive.</p>
+        <p>or drag one into the 3.5" drive.</p>
         <p class="screen-spacer">TYPE <strong>HELP</strong> FOR COMMANDS<span class="terminal-cursor"></span></p>
       </div>
     `;
